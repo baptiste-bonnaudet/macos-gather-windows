@@ -24,8 +24,8 @@ macOS only (built and tested on Apple Silicon, macOS 13+).
 ## Quick start
 
 ```sh
-git clone https://github.com/baptiste-bonnaudet/gather-windows.git
-cd gather-windows
+git clone https://github.com/baptiste-bonnaudet/macos-gather-windows.git
+cd macos-gather-windows
 ./install.sh
 ```
 
