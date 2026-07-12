@@ -43,6 +43,13 @@ Then, one time:
 1. **Grant Accessibility.** Open `System Settings > Privacy & Security >
    Accessibility`, click **+**, and add `~/Applications/GatherWindows.app`.
    (Moving windows owned by other apps requires this; there's no way around it.)
+
+   > **Can't see the app in the file picker?** The **+** dialog opens to
+   > `/Applications`, and your user `~/Applications` folder is often hidden
+   > there. In the picker, press `⇧⌘G` (Go to Folder), paste
+   > `~/Applications/GatherWindows.app`, and hit Return; it selects the app
+   > directly. (If you installed with `./install.sh --system`, the app is in
+   > `/Applications` and shows up normally.)
 2. **Test it.** Drag a window mostly off-screen, then run:
    ```sh
    open -a GatherWindows

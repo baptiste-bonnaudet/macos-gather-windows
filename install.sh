@@ -158,6 +158,8 @@ Done. GatherWindows is installed at:
 Next steps (one-time):
   1. Grant Accessibility to "GatherWindows":
        System Settings > Privacy & Security > Accessibility > +  ->  $APP
+       If the + dialog doesn't show the app, press Shift-Cmd-G in the picker,
+       paste the path above, and hit Return to select it directly.
   2. Test it:
        open -a GatherWindows
        tail -n1 ~/Library/Logs/gather-windows.log   # expect axEnabled=true
