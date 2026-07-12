@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+# Temporary build artifacts
+/tmp/
+*.p12
+*.pem
