@@ -57,6 +57,12 @@ Then, one time:
    ```
    The window snaps back. That's the whole tool.
 
+   > **If the grant doesn't stick** (the log keeps showing `axEnabled=false`, or
+   > the app keeps asking for Accessibility even after you've granted it),
+   > reinstall with `./install.sh --system`. That trusts the signing certificate
+   > in the System keychain, which macOS honors most reliably. It needs sudo and
+   > installs the app to `/Applications`.
+
 Now wire it to a trigger you like (next section).
 
 ---
