@@ -1,13 +1,12 @@
 -- gather-windows.applescript
--- Source for the GatherWindows applet. Ansible compiles this into
--- /Applications/GatherWindows.app (via osacompile) and signs it with a
--- self-signed, System-keychain-trusted certificate, so the window-repatriation
--- logic runs under a STABLE app identity. That matters for macOS TCC: you grant
--- Accessibility to "GatherWindows" once per user and it sticks,
--- instead of fighting the per-invocation attribution of the shared
--- /usr/bin/osascript binary (which cannot be reliably granted when launched
--- from the Apple Shortcuts background runner -> the -25211 "osascript is not
--- allowed assistive access" error).
+-- Source for the GatherWindows applet. install.sh compiles this into
+-- GatherWindows.app (via osacompile) and signs it with a self-signed, trusted
+-- certificate, so the window-repatriation logic runs under a STABLE app
+-- identity. That matters for macOS TCC: you grant Accessibility to
+-- "GatherWindows" once per user and it sticks, instead of fighting the
+-- per-invocation attribution of the shared /usr/bin/osascript binary (which
+-- cannot be reliably granted when launched from the Apple Shortcuts background
+-- runner -> the -25211 "osascript is not allowed assistive access" error).
 --
 -- Repatriates windows stranded off-screen after an external display is
 -- disconnected: walks every regular app window and, for any window that falls

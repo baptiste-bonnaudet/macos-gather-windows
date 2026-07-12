@@ -2,6 +2,15 @@
 
 **Pull your windows back onto the built-in display after you unplug an external monitor.**
 
+This fixes one of the oldest unfixed papercuts in macOS. When you disconnect a
+display, macOS is supposed to move that screen's windows back onto a remaining
+display, but it has never done so reliably: windows get left at coordinates that
+no longer map to any visible screen, so they vanish off the edge instead of
+coming home. Users have been reporting it on Apple's forums and bug tracker for
+roughly 15 years (since the early 2010s, across every macOS version and both
+Intel and Apple Silicon), and it still isn't reliably fixed. GatherWindows is a
+tiny workaround for it.
+
 You know the glitch: you're docked to a big external screen, you yank the USB-C
 cable (or your Mac wakes with the monitor already gone), and half your windows
 are now stranded in dead space off the edge of the laptop screen. You can't
@@ -17,7 +26,7 @@ to fit and nudges it fully back on-screen.
 - Can fire **automatically** the moment a monitor disconnects.
 - ~120 lines of AppleScript you can read. No daemon, no menu-bar app, no telemetry.
 
-macOS only (built and tested on Apple Silicon, macOS 13+).
+macOS only. Tested on macOS Sequoia (15) and Tahoe (26) on Apple Silicon.
 
 ---
 
@@ -191,5 +200,5 @@ shortcut/
 
 ---
 
-*Originally extracted from a personal macOS provisioning repo, where it was
-deployed with Ansible. This is the standalone, Ansible-free version.*
+*Extracted from a personal dotfiles setup into a standalone, self-contained
+tool.*
