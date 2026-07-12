@@ -61,7 +61,8 @@ for arg in "$@"; do
 	case "$arg" in
 	--system) MODE="system" ;;
 	-h | --help)
-		sed -n '2,60p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+		# Print the header comment block (line 2 up to the first non-comment line).
+		awk 'NR==1{next} /^#/{sub(/^# ?/,"");print;next} {exit}' "${BASH_SOURCE[0]}"
 		exit 0
 		;;
 	*)
@@ -121,6 +122,10 @@ else
 	if [[ "$MODE" == "system" ]]; then
 		$SUDO /usr/bin/security add-trusted-cert -d -r trustRoot -p codeSign -k "$KEYCHAIN" "$TMP/cert.pem"
 	else
+		# Modifying your login-keychain trust settings pops a one-time GUI
+		# authorization dialog (your login password). That is not sudo; it is
+		# macOS asking to trust this local cert for code signing.
+		echo "  cert: macOS will ask you to authorize trusting the certificate..."
 		/usr/bin/security add-trusted-cert -r trustRoot -p codeSign -k "$KEYCHAIN" "$TMP/cert.pem"
 	fi
 fi
