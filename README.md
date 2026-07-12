@@ -197,8 +197,3 @@ shortcut/
 ## License
 
 [MIT](LICENSE).
-
----
-
-*Extracted from a personal dotfiles setup into a standalone, self-contained
-tool.*
